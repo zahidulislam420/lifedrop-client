@@ -125,7 +125,7 @@ function RangeChart({ meta, points }: { meta: RangeMeta; points: ChartPoint[] })
 
 function RangeTable({ meta, points }: { meta: RangeMeta; points: ChartPoint[] }) {
   return (
-    <div className="h-64 overflow-y-auto rounded-xl border border-border/70">
+    <div className="h-64 overflow-y-auto rounded-xl border border-border">
       <table className="w-full text-sm">
         <caption className="sr-only">
           Blood donation requests per {meta.period} — {meta.description}
@@ -149,7 +149,7 @@ function RangeTable({ meta, points }: { meta: RangeMeta; points: ChartPoint[] })
             </tr>
           ) : (
             points.map((point) => (
-              <tr key={point.label} className="border-b border-border/60 last:border-0">
+              <tr key={point.label} className="border-b border-border last:border-0">
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-foreground">
                   {point.label}
                 </th>
@@ -173,7 +173,7 @@ export function RequestsChart({ chart }: { chart: DashboardStats["chart"] }) {
   return (
     <section
       aria-labelledby="requests-chart-heading"
-      className="mt-6 rounded-2xl border border-border/70 bg-surface p-5 sm:p-6"
+      className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>

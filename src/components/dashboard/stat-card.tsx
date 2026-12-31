@@ -11,7 +11,7 @@ export interface StatCardProps {
 export function StatCard({ label, value, hint, icon: Icon, className = "" }: StatCardProps) {
   return (
     <div
-      className={`rounded-2xl border border-border/70 bg-surface p-5 ${className}`}
+      className={`rounded-2xl border border-border bg-surface p-5 ${className}`}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-medium text-muted">{label}</p>

@@ -150,7 +150,7 @@ export function RequestDetails() {
     return (
       <div className="page-container py-10 sm:py-14">
         <SkeletonBlock className="h-4 w-28" />
-        <div className="mt-6 rounded-2xl border border-border/70 bg-surface p-6">
+        <div className="mt-6 rounded-2xl border border-border bg-surface p-6">
           <div className="flex items-start gap-4">
             <SkeletonBlock className="size-20 rounded-3xl" />
             <div className="flex-1 space-y-3">
@@ -230,7 +230,7 @@ export function RequestDetails() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         {/* ─── Request details ─── */}
-        <article className="rounded-2xl border border-border/70 bg-surface p-6 sm:p-8">
+        <article className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
               <BloodGroupBadge group={request.bloodGroup} size="xl" />
@@ -282,7 +282,7 @@ export function RequestDetails() {
             ) : null}
           </dl>
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <UserAvatar src={request.requester.avatar} name={request.requester.name} size="sm" />
               <div className="min-w-0">
@@ -324,7 +324,7 @@ export function RequestDetails() {
           ) : null}
 
           {isOwner ? (
-            <section className="rounded-2xl border border-border/70 bg-surface p-6">
+            <section className="rounded-2xl border border-border bg-surface p-6">
               <h2 className="font-display text-lg font-bold text-foreground">
                 This is your request
               </h2>
@@ -350,7 +350,7 @@ export function RequestDetails() {
           ) : null}
 
           {request.status !== "pending" && !showDonor ? (
-            <section className="rounded-2xl border border-border/70 bg-surface p-6">
+            <section className="rounded-2xl border border-border bg-surface p-6">
               <h2 className="font-display text-lg font-bold text-foreground">
                 This request is {REQUEST_STATUS_LABELS[request.status].toLowerCase()}
               </h2>
@@ -392,7 +392,7 @@ export function RequestDetails() {
             </section>
           ) : null}
 
-          <section className="rounded-2xl border border-border/70 bg-surface p-6">
+          <section className="rounded-2xl border border-border bg-surface p-6">
             <h2 className="font-display text-base font-bold text-foreground">Need help?</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Call our helpline if you have questions about donating or this request.
@@ -430,7 +430,7 @@ export function RequestDetails() {
                 <strong className="text-foreground">{request.recipientName}</strong> at{" "}
                 {request.hospitalName}. The requester will see the details below.
               </p>
-              <dl className="mt-4 space-y-3 rounded-2xl border border-border/70 bg-surface-secondary/60 p-4">
+              <dl className="mt-4 space-y-3 rounded-2xl border border-border bg-surface-secondary/60 p-4">
                 <div>
                   <dt className="text-xs font-medium uppercase tracking-wider text-muted">
                     Donor name

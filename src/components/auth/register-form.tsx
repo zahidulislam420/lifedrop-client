@@ -125,7 +125,7 @@ export function RegisterForm() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-border/70 bg-surface p-6 sm:p-8">
+      <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
         <LoadingState label="Checking your session…" />
       </div>
     );
@@ -133,7 +133,7 @@ export function RegisterForm() {
 
   if (user) {
     return (
-      <div className="rounded-2xl border border-border/70 bg-surface p-6 text-center sm:p-8">
+      <div className="rounded-2xl border border-border bg-surface p-6 text-center sm:p-8">
         <p className="text-sm text-muted">
           You are already signed in as{" "}
           <span className="font-semibold text-foreground">{user.email}</span>. Taking you to
@@ -150,7 +150,7 @@ export function RegisterForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-surface p-6 shadow-xl shadow-black/5 sm:p-8">
+    <div className="rounded-2xl border border-border bg-surface p-6 shadow-xl shadow-black/5 sm:p-8">
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         {formError ? (
           <div

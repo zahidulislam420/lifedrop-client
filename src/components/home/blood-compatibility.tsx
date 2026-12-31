@@ -30,7 +30,7 @@ export function BloodCompatibility() {
             {BLOOD_GROUPS.map((group) => (
               <tr
                 key={group}
-                className="border-b border-border/70 last:border-b-0 transition-colors hover:bg-surface-secondary/50"
+                className="border-b border-border last:border-b-0 transition-colors hover:bg-surface-secondary/50"
               >
                 <th scope="row" className="px-5 py-3.5 align-middle">
                   <BloodGroupBadge group={group} size="sm" />

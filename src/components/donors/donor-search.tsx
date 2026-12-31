@@ -258,7 +258,7 @@ export function DonorSearch() {
       <form
         onSubmit={onSubmit}
         noValidate
-        className="rounded-2xl border border-border/70 bg-surface p-5 sm:p-6"
+        className="rounded-2xl border border-border bg-surface p-5 sm:p-6"
         aria-label="Search donors"
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -295,7 +295,7 @@ export function DonorSearch() {
           </p>
         ) : null}
 
-        <div className="mt-5 flex flex-col gap-3 border-t border-border/70 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2 text-xs text-muted">
             <ShieldCheck aria-hidden="true" className="size-4 shrink-0 text-success" />
             Donor contact details are never shown publicly.
@@ -336,7 +336,7 @@ export function DonorSearch() {
               {Array.from({ length: 6 }, (_, index) => (
                 <div
                   key={index}
-                  className="rounded-2xl border border-border/70 bg-surface p-5"
+                  className="rounded-2xl border border-border bg-surface p-5"
                   aria-hidden="true"
                 >
                   <div className="flex items-center gap-4">
@@ -395,7 +395,7 @@ export function DonorSearch() {
               {data.items.map((donor) => (
                 <li
                   key={donor.id}
-                  className="flex items-center gap-4 rounded-2xl border border-border/70 bg-surface p-5 transition-colors hover:border-brand/40"
+                  className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-brand/40"
                 >
                   <UserAvatar src={donor.avatar} name={donor.name} size="lg" />
                   <div className="min-w-0 flex-1">

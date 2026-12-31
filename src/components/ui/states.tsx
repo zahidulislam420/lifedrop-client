@@ -70,7 +70,7 @@ export function LoadingState({ label = "Loading…", className = "" }: LoadingSt
     <div
       role="status"
       aria-live="polite"
-      className={`flex flex-col items-center justify-center gap-3 rounded-2xl border border-border/70 bg-surface px-6 py-12 text-center ${className}`}
+      className={`flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface px-6 py-12 text-center ${className}`}
     >
       <span
         aria-hidden="true"

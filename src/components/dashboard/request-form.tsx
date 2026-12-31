@@ -62,7 +62,7 @@ function FormSkeleton() {
         <SkeletonBlock className="h-8 w-64" />
         <SkeletonBlock className="h-4 w-full max-w-xl" />
       </div>
-      <div className="rounded-2xl border border-border/70 bg-surface p-5 sm:p-6">
+      <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <div className="grid gap-5 sm:grid-cols-2">
           {Array.from({ length: 8 }, (_, i) => (
             <div key={i} className="space-y-2">
@@ -284,7 +284,7 @@ function RequestFormFields({ mode, request }: RequestFormFieldsProps) {
       <form
         onSubmit={onSubmit}
         noValidate
-        className="mt-6 rounded-2xl border border-border/70 bg-surface p-5 sm:p-6"
+        className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6"
       >
         {formError ? (
           <div

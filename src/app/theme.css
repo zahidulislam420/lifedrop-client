@@ -40,7 +40,7 @@
   --field-background: #141213;
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: #2e2929;
+  --field-border: #3b3435;
 
   /* Status */
   --accent: #e11d2e;
@@ -57,8 +57,8 @@
   --segment-foreground: var(--foreground);
 
   /* Misc */
-  --border: #2e2929;
-  --separator: #262222;
+  --border: #463d3e;
+  --separator: #302a2b;
   --focus: var(--accent);
   --link: #ff5a66;
   --backdrop: rgba(0, 0, 0, 0.7);
@@ -159,7 +159,7 @@
   --field-background: #ffffff;
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: #e7e5e4;
+  --field-border: #d6d3d1;
 
   --accent: #c8102e;
   --accent-foreground: #ffffff;
@@ -173,8 +173,8 @@
   --segment: #ffffff;
   --segment-foreground: var(--foreground);
 
-  --border: #e7e5e4;
-  --separator: #f0efed;
+  --border: #d6d3d1;
+  --separator: #e7e5e4;
   --focus: var(--accent);
   --link: #c8102e;
   --backdrop: rgba(10, 10, 11, 0.45);

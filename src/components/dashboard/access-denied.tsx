@@ -11,7 +11,7 @@ export function AccessDenied({ role, message }: AccessDeniedProps) {
   return (
     <div
       role="alert"
-      className="flex flex-col items-center justify-center rounded-2xl border border-border/70 bg-surface px-6 py-14 text-center"
+      className="flex flex-col items-center justify-center rounded-2xl border border-border bg-surface px-6 py-14 text-center"
     >
       <span className="flex size-14 items-center justify-center rounded-2xl bg-danger-soft text-danger">
         <ShieldAlert className="size-6" aria-hidden />

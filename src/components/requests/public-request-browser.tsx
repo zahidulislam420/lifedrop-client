@@ -22,7 +22,7 @@ const PAGE_SIZE = 9;
 
 function RequestCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-border/70 bg-surface p-5">
+    <div className="rounded-2xl border border-border bg-surface p-5">
       <div className="flex items-start gap-4">
         <SkeletonBlock className="size-14 rounded-2xl" />
         <div className="flex-1 space-y-2">
@@ -139,7 +139,7 @@ export function PublicRequestBrowser() {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data.items.map((request) => (
           <li key={request.id}>
-            <article className="flex h-full flex-col rounded-2xl border border-border/70 bg-surface p-5 transition-colors hover:border-brand/40">
+            <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-brand/40">
               <div className="flex items-start gap-4">
                 <BloodGroupBadge group={request.bloodGroup} size="lg" />
                 <div className="min-w-0 flex-1">
@@ -175,7 +175,7 @@ export function PublicRequestBrowser() {
                 </div>
               </dl>
 
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/70 pt-4">
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
                 <StatusChip status={request.status} />
                 <Link
                   href={`/donation-requests/${request.id}`}

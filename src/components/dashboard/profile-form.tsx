@@ -168,7 +168,7 @@ function ProfileDetails({ user }: { user: User }) {
 
       <section
         aria-labelledby="profile-details-heading"
-        className="mt-6 rounded-2xl border border-border/70 bg-surface p-5 sm:p-6"
+        className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2

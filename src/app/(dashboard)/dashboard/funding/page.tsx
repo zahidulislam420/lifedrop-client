@@ -15,7 +15,7 @@ export default function FundingPage() {
   return (
     <Suspense
       fallback={
-        <div className="rounded-2xl border border-border/70 bg-surface p-6 sm:p-8">
+        <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
           <LoadingState label="Loading funding…" />
         </div>
       }
