@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   description: "Manage every blood donation request you have posted on LifeDrop.",
 };
 
+// Auth is checked in the client shell (DashboardShell), so these pages cannot prerender their content.
+export const instant = false;
+
 export default function MyDonationRequestsPage() {
   return <MyRequests />;
 }
