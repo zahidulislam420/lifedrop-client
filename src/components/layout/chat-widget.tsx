@@ -25,8 +25,7 @@ const QUICK_PROMPTS = [
 ];
 
 const PROVIDER_LABELS: Record<ChatResponse["provider"], string> = {
-  anthropic: "AI powered",
-  openai: "AI powered",
+  gemini: "AI powered",
   "knowledge-base": "Quick answers",
 };
 

@@ -134,7 +134,7 @@ export interface ChatMessage {
 
 export interface ChatResponse {
   reply: string;
-  provider: "anthropic" | "openai" | "knowledge-base";
+  provider: "gemini" | "knowledge-base";
 }
 
 export interface RequestPayload {
