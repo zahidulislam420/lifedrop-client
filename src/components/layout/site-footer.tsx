@@ -17,8 +17,13 @@ const ACCOUNT_LINKS = [
   { href: "/dashboard/create-donation-request", label: "Create a Request" },
 ];
 
-export function SiteFooter() {
-  const year = new Date().getFullYear();
+async function getCurrentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+export async function SiteFooter() {
+  const year = await getCurrentYear();
 
   return (
     <footer className="border-t border-border bg-surface">
