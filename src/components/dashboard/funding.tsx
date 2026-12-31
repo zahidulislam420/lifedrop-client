@@ -8,6 +8,7 @@ import { Button, Modal } from "@heroui/react";
 import {
   CalendarDays,
   HeartHandshake,
+  Loader2,
   ReceiptText,
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
@@ -23,8 +24,10 @@ import { fundingSchema, type FundingValues } from "@/lib/validators";
 import type { Funding as FundingEntry, FundingCheckoutResponse, FundingList } from "@/lib/types";
 
 const PAGE_SIZE = 8;
-const PRESET_AMOUNTS = [5, 10, 25, 50] as const;
-const DEFAULT_AMOUNT = 10;
+const PRESET_AMOUNTS = [100, 500, 1000, 5000] as const;
+const DEFAULT_AMOUNT = 500;
+const MIN_AMOUNT = 50;
+const MAX_AMOUNT = 500000;
 
 const PAYMENT_METHOD_LABELS: Record<string, string> = {
   demo: "Demo payment",
@@ -38,8 +41,12 @@ function methodLabel(method: string): string {
 
 function FundingHistorySkeleton() {
   return (
-    <div>
-      <div className="hidden overflow-hidden rounded-2xl border border-border/70 bg-surface md:block">
+    <div role="status" aria-live="polite" aria-busy="true">
+      <p className="mb-3 flex items-center gap-2 text-sm text-muted">
+        <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden />
+        <span>Loading funding history…</span>
+      </p>
+      <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface md:block">
         <div className="flex items-center gap-4 bg-surface-secondary/70 px-4 py-3.5">
           <SkeletonBlock className="h-3 w-24" />
           <SkeletonBlock className="ml-auto h-3 w-16" />
@@ -48,7 +55,7 @@ function FundingHistorySkeleton() {
         {Array.from({ length: 5 }).map((_, index) => (
           <div
             key={index}
-            className="flex items-center gap-4 border-t border-border/70 px-4 py-4"
+            className="flex items-center gap-4 border-t border-border px-4 py-4"
           >
             <SkeletonBlock className="size-8 shrink-0 rounded-full" />
             <SkeletonBlock className="h-3.5 w-36" />
@@ -59,7 +66,7 @@ function FundingHistorySkeleton() {
       </div>
       <ul className="grid gap-3 md:hidden">
         {Array.from({ length: 3 }).map((_, index) => (
-          <li key={index} className="rounded-2xl border border-border/70 bg-surface p-4">
+          <li key={index} className="rounded-2xl border border-border bg-surface p-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <SkeletonBlock className="size-8 rounded-full" />
@@ -106,7 +113,7 @@ export function Funding() {
   });
 
   const amount = useWatch({ control, name: "amount" });
-  const currency = data?.currency ?? "usd";
+  const currency = data?.currency ?? "bdt";
 
   // ─── Load funding history ───
   useEffect(() => {
@@ -254,7 +261,7 @@ export function Funding() {
   const activeAmount =
     typeof amount === "number" && Number.isFinite(amount) ? amount : null;
   const giveLabel =
-    activeAmount !== null && activeAmount >= 1 && activeAmount <= 100000
+    activeAmount !== null && activeAmount >= MIN_AMOUNT && activeAmount <= MAX_AMOUNT
       ? `Give ${formatCurrency(activeAmount, currency)}`
       : "Give Fund";
 
@@ -344,7 +351,7 @@ export function Funding() {
             />
           ) : (
             <>
-              <div className="hidden overflow-x-auto rounded-2xl border border-border/70 bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:block">
+              <div className="hidden overflow-x-auto rounded-2xl border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:block">
                 <table className="w-full min-w-[560px] text-left text-sm">
                   <thead>
                     <tr className="bg-surface-secondary/70 text-xs tracking-wider text-muted uppercase">
@@ -361,7 +368,7 @@ export function Funding() {
                   </thead>
                   <tbody>
                     {data.items.map((item) => (
-                      <tr key={item.id} className="border-t border-border/70 align-middle">
+                      <tr key={item.id} className="border-t border-border align-middle">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
                             <UserAvatar name={item.userName} size="sm" />
@@ -387,7 +394,7 @@ export function Funding() {
 
               <ul className="grid gap-3 md:hidden">
                 {data.items.map((item) => (
-                  <li key={item.id} className="rounded-2xl border border-border/70 bg-surface p-4">
+                  <li key={item.id} className="rounded-2xl border border-border bg-surface p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <UserAvatar name={item.userName} size="sm" />
@@ -469,17 +476,17 @@ export function Funding() {
                   name="amount"
                   label="Or enter a custom amount"
                   placeholder="Enter an amount"
-                  minValue={1}
-                  maxValue={100000}
+                  minValue={MIN_AMOUNT}
+                  maxValue={MAX_AMOUNT}
                   step={1}
                   isDisabled={isSubmitting}
-                  description="Any amount from 1 to 100,000. Preset choices update this field."
+                  description={`Any amount from ${MIN_AMOUNT.toLocaleString("en-US")} to ${MAX_AMOUNT.toLocaleString("en-US")} BDT. Preset choices update this field.`}
                 />
 
                 <p className="text-xs leading-relaxed text-muted">
-                  Your name and contribution are recorded in the funding history. When card
-                  payments are enabled you will be redirected to a secure Stripe checkout to
-                  finish the payment.
+                  Your name and contribution are recorded in the funding history. You will be
+                  redirected to a secure Stripe checkout to finish the payment in Bangladeshi
+                  Taka (BDT).
                 </p>
               </form>
             </Modal.Body>

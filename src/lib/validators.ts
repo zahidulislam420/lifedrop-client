@@ -125,11 +125,14 @@ export const contactSchema = z.object({
     .max(1000, "Message is too long"),
 });
 
+export const FUNDING_MIN_AMOUNT = 50;
+export const FUNDING_MAX_AMOUNT = 500000;
+
 export const fundingSchema = z.object({
   amount: z
     .number({ message: "Enter an amount" })
-    .min(1, "Minimum amount is 1")
-    .max(100000, "Maximum amount is 100,000"),
+    .min(FUNDING_MIN_AMOUNT, `Minimum amount is ৳${FUNDING_MIN_AMOUNT}`)
+    .max(FUNDING_MAX_AMOUNT, `Maximum amount is ৳${FUNDING_MAX_AMOUNT.toLocaleString("en-US")}`),
 });
 
 export const donorSearchSchema = z

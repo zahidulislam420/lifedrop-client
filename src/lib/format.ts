@@ -52,19 +52,27 @@ export function formatDateTime(value: string | null | undefined): string {
 
 export function formatCurrency(
   amount: number,
-  currency = "usd",
+  currency = "bdt",
   options: { compact?: boolean } = {},
 ): string {
+  const code = currency.toUpperCase();
   try {
+    // Bangladeshi taka: show the familiar ৳ symbol with grouped digits.
+    if (code === "BDT") {
+      return `৳${new Intl.NumberFormat("en-US", {
+        notation: options.compact ? "compact" : "standard",
+        maximumFractionDigits: options.compact ? 1 : 2,
+      }).format(amount)}`;
+    }
     return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: currency.toUpperCase(),
+      currency: code,
       notation: options.compact ? "compact" : "standard",
       maximumFractionDigits: options.compact ? 1 : 2,
       minimumFractionDigits: options.compact ? 0 : undefined,
     }).format(amount);
   } catch {
-    return `${currency.toUpperCase()} ${amount.toFixed(2)}`;
+    return `${code} ${amount.toFixed(2)}`;
   }
 }
 
