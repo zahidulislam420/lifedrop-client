@@ -1,6 +1,15 @@
 import type { ReactNode } from "react";
-import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { Suspense } from "react";
+import {
+  DashboardLoadingShell,
+  DashboardShell,
+} from "@/components/dashboard/dashboard-shell";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
-  return <DashboardShell>{children}</DashboardShell>;
+  // The shell reads the current pathname, so it streams in after the static shell.
+  return (
+    <Suspense fallback={<DashboardLoadingShell />}>
+      <DashboardShell>{children}</DashboardShell>
+    </Suspense>
+  );
 }
