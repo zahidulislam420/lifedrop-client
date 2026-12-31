@@ -2,6 +2,7 @@
 
 Frontend for **LifeDrop**, a blood donation platform built for `Assignment-10_CAT_0002.pdf`. Users register as donors, post and respond to blood donation requests, and admins/volunteers manage users and requests. Public visitors can browse pending requests, search donors, and chat with a blood-donation assistant.
 
+- **Repository**: https://github.com/zahidulislam420/lifedrop-client
 - **Live URL**: _to be added after deployment_ (see `../docs/OPEN_QUESTIONS.md` Q-5)
 - **API**: separate Express + MongoDB server in [`../server`](../server) (its own git repository)
 - **This folder**: its own git repository (no root repo)
