@@ -1,0 +1,256 @@
+/*
+ * LifeDrop theme — red + black.
+ * Unlayered on purpose: HeroUI's defaults live inside `@layer base`, so these
+ * declarations win for every component without `!important`.
+ * The app uses `data-theme="lifedrop"` (dark, default). `lifedrop-light` is
+ * provided for completeness / future toggle.
+ */
+
+[data-theme="lifedrop"] {
+  color-scheme: dark;
+
+  /* Base */
+  --background: #0a0a0b;
+  --foreground: #f5f5f4;
+
+  /* Surfaces */
+  --surface: #141213;
+  --surface-foreground: var(--foreground);
+  --surface-secondary: #1c1919;
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary: #262222;
+  --surface-tertiary-foreground: var(--foreground);
+  --overlay: #171415;
+  --overlay-foreground: var(--foreground);
+  --muted: #a8a29e;
+
+  /* Scrollbar */
+  --scrollbar: var(--scrollbar-thumb);
+  --scrollbar-thumb: color-mix(in oklch, var(--foreground) 18%, transparent);
+  --scrollbar-track: transparent;
+  --scrollbar-gutter: auto;
+  --scrollbar-width: thin;
+  --scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  /* Neutral */
+  --default: #272223;
+  --default-foreground: #f5f5f4;
+
+  /* Fields */
+  --field-background: #141213;
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --field-border: #2e2929;
+
+  /* Status */
+  --accent: #e11d2e;
+  --accent-foreground: #ffffff;
+  --success: #22c55e;
+  --success-foreground: #052e16;
+  --warning: #f59e0b;
+  --warning-foreground: #1c1917;
+  --danger: #ef4444;
+  --danger-foreground: #ffffff;
+
+  /* Components */
+  --segment: #262222;
+  --segment-foreground: var(--foreground);
+
+  /* Misc */
+  --border: #2e2929;
+  --separator: #262222;
+  --focus: var(--accent);
+  --link: #ff5a66;
+  --backdrop: rgba(0, 0, 0, 0.7);
+
+  /* Shape */
+  --radius: 0.75rem;
+  --field-radius: 0.75rem;
+  --border-width: 1px;
+  --field-border-width: 1px;
+
+  /* Brand helpers (mapped to Tailwind utilities below) */
+  --brand: #e11d2e;
+  --brand-bright: #ff4d5a;
+  --brand-soft: rgba(225, 29, 46, 0.14);
+  --brand-soft-foreground: #ff8a92;
+  --ink: #0a0a0b;
+  --on-ink: #f5f5f4;
+
+  /* Calculated */
+  --surface-hover: color-mix(in oklab, var(--surface) 92%, var(--surface-foreground) 8%);
+  --background-secondary: color-mix(in oklab, var(--background) 96%, var(--foreground) 4%);
+  --background-tertiary: color-mix(in oklab, var(--background) 92%, var(--foreground) 8%);
+  --background-inverse: var(--foreground);
+
+  --default-hover: color-mix(in oklab, var(--default) 92%, var(--default-foreground) 8%);
+  --accent-hover: color-mix(in oklab, var(--accent) 88%, var(--accent-foreground) 12%);
+  --success-hover: color-mix(in oklab, var(--success) 88%, var(--success-foreground) 12%);
+  --warning-hover: color-mix(in oklab, var(--warning) 88%, var(--warning-foreground) 12%);
+  --danger-hover: color-mix(in oklab, var(--danger) 88%, var(--danger-foreground) 12%);
+
+  --field-hover: color-mix(in oklab, var(--field-background) 92%, var(--field-foreground) 3%);
+  --field-focus: var(--field-background);
+  --field-border-hover: color-mix(in oklab, var(--field-border) 80%, var(--field-foreground) 20%);
+  --field-border-focus: var(--accent);
+
+  --default-soft: color-mix(in oklab, var(--default) 55%, transparent);
+  --default-soft-foreground: var(--default-foreground);
+  --default-soft-hover: color-mix(in oklab, var(--default) 70%, transparent);
+
+  --fill: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --fill-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
+
+  --accent-soft: var(--brand-soft);
+  --accent-soft-foreground: var(--brand-soft-foreground);
+  --accent-soft-hover: rgba(225, 29, 46, 0.22);
+
+  --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
+  --danger-soft-foreground: color-mix(in oklab, var(--danger) 82%, var(--foreground) 18%);
+  --danger-soft-hover: color-mix(in oklab, var(--danger) 22%, transparent);
+
+  --warning-soft: color-mix(in oklab, var(--warning) 14%, transparent);
+  --warning-soft-foreground: color-mix(in oklab, var(--warning) 82%, var(--foreground) 18%);
+  --warning-soft-hover: color-mix(in oklab, var(--warning) 20%, transparent);
+
+  --success-soft: color-mix(in oklab, var(--success) 14%, transparent);
+  --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 20%);
+  --success-soft-hover: color-mix(in oklab, var(--success) 20%, transparent);
+
+  --separator-secondary: color-mix(in oklab, var(--surface) 85%, var(--surface-foreground) 15%);
+  --separator-tertiary: color-mix(in oklab, var(--surface) 81%, var(--surface-foreground) 19%);
+
+  --border-secondary: color-mix(in oklab, var(--surface) 78%, var(--surface-foreground) 22%);
+  --border-tertiary: color-mix(in oklab, var(--surface) 66%, var(--surface-foreground) 34%);
+
+  /* Shadows: a faint light ring draws the edge on the near-black page */
+  --surface-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --overlay-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 30px 0 rgba(0, 0, 0, 0.6);
+  --field-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="lifedrop-light"] {
+  color-scheme: light;
+
+  --background: #fafaf9;
+  --foreground: #0c0a09;
+
+  --surface: #ffffff;
+  --surface-foreground: var(--foreground);
+  --surface-secondary: #f5f4f2;
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary: #eceae8;
+  --surface-tertiary-foreground: var(--foreground);
+  --overlay: #ffffff;
+  --overlay-foreground: var(--foreground);
+  --muted: #57534e;
+
+  --scrollbar: var(--scrollbar-thumb);
+  --scrollbar-thumb: color-mix(in oklch, var(--foreground) 15%, transparent);
+  --scrollbar-track: transparent;
+  --scrollbar-gutter: auto;
+  --scrollbar-width: thin;
+  --scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  --default: #edebe9;
+  --default-foreground: #1c1917;
+
+  --field-background: #ffffff;
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --field-border: #e7e5e4;
+
+  --accent: #c8102e;
+  --accent-foreground: #ffffff;
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --danger: #dc2626;
+  --danger-foreground: #ffffff;
+
+  --segment: #ffffff;
+  --segment-foreground: var(--foreground);
+
+  --border: #e7e5e4;
+  --separator: #f0efed;
+  --focus: var(--accent);
+  --link: #c8102e;
+  --backdrop: rgba(10, 10, 11, 0.45);
+
+  --radius: 0.75rem;
+  --field-radius: 0.75rem;
+  --border-width: 1px;
+  --field-border-width: 1px;
+
+  --brand: #c8102e;
+  --brand-bright: #e11d2e;
+  --brand-soft: rgba(200, 16, 46, 0.08);
+  --brand-soft-foreground: #9f1239;
+  --ink: #0c0a09;
+  --on-ink: #f5f5f4;
+
+  --surface-hover: color-mix(in oklab, var(--surface) 92%, var(--surface-foreground) 8%);
+  --background-secondary: color-mix(in oklab, var(--background) 96%, var(--foreground) 4%);
+  --background-tertiary: color-mix(in oklab, var(--background) 92%, var(--foreground) 8%);
+  --background-inverse: var(--foreground);
+
+  --default-hover: color-mix(in oklab, var(--default) 96%, var(--default-foreground) 4%);
+  --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
+  --success-hover: color-mix(in oklab, var(--success) 90%, var(--success-foreground) 10%);
+  --warning-hover: color-mix(in oklab, var(--warning) 90%, var(--warning-foreground) 10%);
+  --danger-hover: color-mix(in oklab, var(--danger) 90%, var(--danger-foreground) 10%);
+
+  --field-hover: color-mix(in oklab, var(--field-background) 96%, var(--field-foreground) 2%);
+  --field-focus: var(--field-background);
+  --field-border-hover: color-mix(in oklab, var(--field-border) 80%, var(--field-foreground) 20%);
+  --field-border-focus: var(--accent);
+
+  --default-soft: color-mix(in oklab, var(--default) 50%, transparent);
+  --default-soft-foreground: var(--default-foreground);
+  --default-soft-hover: color-mix(in oklab, var(--default) 60%, transparent);
+
+  --fill: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+  --fill-hover: color-mix(in oklab, var(--foreground) 7%, transparent);
+
+  --accent-soft: var(--brand-soft);
+  --accent-soft-foreground: var(--brand-soft-foreground);
+  --accent-soft-hover: rgba(200, 16, 46, 0.14);
+
+  --danger-soft: color-mix(in oklab, var(--danger) 12%, transparent);
+  --danger-soft-foreground: color-mix(in oklab, var(--danger) 78%, var(--foreground) 22%);
+  --danger-soft-hover: color-mix(in oklab, var(--danger) 18%, transparent);
+
+  --warning-soft: color-mix(in oklab, var(--warning) 12%, transparent);
+  --warning-soft-foreground: color-mix(in oklab, var(--warning) 78%, var(--foreground) 22%);
+  --warning-soft-hover: color-mix(in oklab, var(--warning) 18%, transparent);
+
+  --success-soft: color-mix(in oklab, var(--success) 12%, transparent);
+  --success-soft-foreground: color-mix(in oklab, var(--success) 78%, var(--foreground) 22%);
+  --success-soft-hover: color-mix(in oklab, var(--success) 18%, transparent);
+
+  --separator-secondary: color-mix(in oklab, var(--surface) 85%, var(--surface-foreground) 15%);
+  --separator-tertiary: color-mix(in oklab, var(--surface) 81%, var(--surface-foreground) 19%);
+
+  --border-secondary: color-mix(in oklab, var(--surface) 78%, var(--surface-foreground) 22%);
+  --border-tertiary: color-mix(in oklab, var(--surface) 66%, var(--surface-foreground) 34%);
+
+  --surface-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --overlay-shadow:
+    0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 14px 28px 0 rgba(0, 0, 0, 0.08);
+  --field-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+/* Tailwind utilities for brand helpers + fonts. `inline` keeps the var() reference live so themes can swap. */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-foreground: var(--brand-soft-foreground);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
