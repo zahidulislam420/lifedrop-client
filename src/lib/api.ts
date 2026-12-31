@@ -104,8 +104,8 @@ export function fieldPath(path: string): string {
   return path.replace(/^(body|query|params)\./, "");
 }
 
-export function errorMessage(err: unknown): string {
+export function errorMessage(err: unknown, fallback?: string): string {
   if (err instanceof ApiError) return err.message;
-  if (err instanceof Error) return err.message;
-  return "Something went wrong. Please try again.";
+  if (err instanceof Error && err.message) return err.message;
+  return fallback ?? "Something went wrong. Please try again.";
 }
