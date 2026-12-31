@@ -101,11 +101,15 @@ export function MyRequests() {
     );
     // When a status filter is active, a row that no longer matches should drop out of the list.
     if (status !== "all" && updated.status !== status) {
+      setLoading(true);
+      setError(null);
       setReloadKey((key) => key + 1);
     }
   };
 
   const handleDeleted = () => {
+    setLoading(true);
+    setError(null);
     setReloadKey((key) => key + 1);
   };
 

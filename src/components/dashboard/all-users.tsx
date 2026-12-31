@@ -197,6 +197,8 @@ function AllUsersTable({ viewerId }: { viewerId: string }) {
       );
       // When a status filter is active, a user that no longer matches drops out of the list.
       if (status !== "all" && updated.status !== status) {
+        setLoading(true);
+        setError(null);
         setReloadKey((key) => key + 1);
       }
       if (action.kind === "role") {
@@ -484,7 +486,7 @@ function UsersTable({ users, viewerId, pending, onAction }: UsersTableProps) {
         role="region"
         aria-label="Users table"
         tabIndex={0}
-        className="hidden overflow-x-auto rounded-2xl border border-border/70 bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:block"
+        className="hidden overflow-x-auto rounded-2xl border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:block"
       >
         <table className="w-full min-w-[760px] text-left text-sm">
           <thead>
@@ -499,7 +501,7 @@ function UsersTable({ users, viewerId, pending, onAction }: UsersTableProps) {
           </thead>
           <tbody>
             {users.map((user) => (
-              <tr key={user.id} className="border-t border-border/70 align-middle">
+              <tr key={user.id} className="border-t border-border align-middle">
                 <td className="max-w-[220px] px-4 py-3">
                   <div className="flex items-center gap-3">
                     <UserAvatar src={user.avatar} name={user.name} size="sm" />
@@ -546,7 +548,7 @@ function UsersTable({ users, viewerId, pending, onAction }: UsersTableProps) {
         {users.map((user) => (
           <li
             key={user.id}
-            className="rounded-2xl border border-border/70 bg-surface p-4"
+            className="rounded-2xl border border-border bg-surface p-4"
           >
             <div className="flex items-start gap-3">
               <UserAvatar src={user.avatar} name={user.name} size="md" />
@@ -565,7 +567,7 @@ function UsersTable({ users, viewerId, pending, onAction }: UsersTableProps) {
                 onAction={onAction}
               />
             </div>
-            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border/70 pt-3 text-xs text-muted">
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border pt-3 text-xs text-muted">
               <span>
                 {user.bloodGroup} · {user.upazila}, {user.district}
               </span>
@@ -579,19 +581,69 @@ function UsersTable({ users, viewerId, pending, onAction }: UsersTableProps) {
   );
 }
 
+const USERS_SKELETON_GRID =
+  "grid grid-cols-[1.4fr_1.3fr_0.7fr_0.7fr_0.8fr_auto] items-center gap-4";
+
 function UsersTableSkeleton({ rows = 5 }: { rows?: number }) {
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="rounded-2xl border border-border/70 bg-surface p-4"
-    >
-      <span className="sr-only">Loading users…</span>
-      <div className="space-y-3">
-        {Array.from({ length: rows }, (_, i) => (
-          <SkeletonBlock key={i} className="h-14 w-full" />
-        ))}
+    <div role="status" aria-live="polite" aria-busy="true">
+      <p className="mb-3 flex items-center gap-2 text-sm text-muted">
+        <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden />
+        <span>Loading users…</span>
+      </p>
+
+      <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface md:block">
+        <div className="overflow-x-auto">
+          <div className="min-w-[760px]">
+            <div className={`${USERS_SKELETON_GRID} bg-surface-secondary/70 px-4 py-3.5`}>
+              {Array.from({ length: 6 }, (_, i) => (
+                <SkeletonBlock
+                  key={i}
+                  className={`h-3 ${i === 5 ? "ml-auto w-16" : "w-16"}`}
+                />
+              ))}
+            </div>
+            {Array.from({ length: rows }, (_, row) => (
+              <div
+                key={row}
+                className={`${USERS_SKELETON_GRID} border-t border-border px-4 py-4`}
+              >
+                <div className="flex items-center gap-3">
+                  <SkeletonBlock className="size-9 shrink-0 rounded-full" />
+                  <SkeletonBlock className="h-3.5 w-28" />
+                </div>
+                <SkeletonBlock className="h-3.5 w-36" />
+                <SkeletonBlock className="h-6 w-16 rounded-full" />
+                <SkeletonBlock className="h-6 w-16 rounded-full" />
+                <SkeletonBlock className="h-3.5 w-20" />
+                <SkeletonBlock className="ml-auto size-8 rounded-lg" />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+
+      <ul className="grid gap-3 md:hidden">
+        {Array.from({ length: Math.min(rows, 3) }, (_, i) => (
+          <li key={i} className="rounded-2xl border border-border bg-surface p-4">
+            <div className="flex items-start gap-3">
+              <SkeletonBlock className="size-10 shrink-0 rounded-full" />
+              <div className="flex-1 space-y-2">
+                <SkeletonBlock className="h-4 w-32" />
+                <SkeletonBlock className="h-3 w-40" />
+                <div className="flex gap-1.5 pt-1">
+                  <SkeletonBlock className="h-6 w-16 rounded-full" />
+                  <SkeletonBlock className="h-6 w-16 rounded-full" />
+                </div>
+              </div>
+              <SkeletonBlock className="size-8 rounded-lg" />
+            </div>
+            <div className="mt-3 border-t border-border pt-3">
+              <SkeletonBlock className="h-3 w-2/3" />
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

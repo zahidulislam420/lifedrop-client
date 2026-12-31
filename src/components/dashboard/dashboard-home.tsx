@@ -39,7 +39,7 @@ function QuickAction({ href, icon: Icon, title, description }: QuickActionProps)
   return (
     <Link
       href={href}
-      className="group flex items-start gap-4 rounded-2xl border border-border/70 bg-surface p-5 transition-colors hover:border-brand/50 hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="group flex items-start gap-4 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-brand/50 hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <span
         aria-hidden="true"
@@ -103,6 +103,8 @@ function DonorHome({ user }: { user: User }) {
 
   const handleDeleted = () => {
     // Pull the next most recent request into the list after a delete.
+    setLoading(true);
+    setError(null);
     setReloadKey((key) => key + 1);
   };
 

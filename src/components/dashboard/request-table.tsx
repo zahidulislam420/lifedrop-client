@@ -244,7 +244,7 @@ export function RequestTable({
         role="region"
         aria-label="Donation requests table"
         tabIndex={0}
-        className="hidden overflow-x-auto rounded-2xl border border-border/70 bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:block"
+        className="hidden overflow-x-auto rounded-2xl border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:block"
       >
         <table className="w-full min-w-[860px] text-left text-sm">
           <thead>
@@ -261,7 +261,7 @@ export function RequestTable({
           </thead>
           <tbody>
             {requests.map((request) => (
-              <tr key={request.id} className="border-t border-border/70 align-middle">
+              <tr key={request.id} className="border-t border-border align-middle">
                 <td className="max-w-[200px] px-4 py-3">
                   <p className="truncate font-semibold text-foreground">
                     {request.recipientName}
@@ -318,7 +318,7 @@ export function RequestTable({
         {requests.map((request) => (
           <li
             key={request.id}
-            className="rounded-2xl border border-border/70 bg-surface p-4"
+            className="rounded-2xl border border-border bg-surface p-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -363,7 +363,7 @@ export function RequestTable({
               </div>
             </dl>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">
               <RowActions
                 request={request}
                 user={user}
@@ -404,24 +404,78 @@ export function RequestTable({
   );
 }
 
+const SKELETON_GRID =
+  "grid grid-cols-[1.2fr_1fr_0.5fr_0.8fr_0.6fr_0.8fr_0.9fr_auto] items-center gap-4";
+
 export function RequestTableSkeleton({ rows = 5 }: { rows?: number }) {
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="rounded-2xl border border-border/70 bg-surface p-4"
-    >
-      <span className="sr-only">Loading donation requests…</span>
-      <div className="hidden gap-4 md:grid md:grid-cols-[1.2fr_1fr_0.5fr_0.8fr_0.6fr_0.8fr_0.9fr]">
-        {Array.from({ length: rows }, (_, i) => (
-          <SkeletonBlock key={i} className="col-span-full h-11 w-full" />
-        ))}
+    <div role="status" aria-live="polite" aria-busy="true">
+      <p className="mb-3 flex items-center gap-2 text-sm text-muted">
+        <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden />
+        <span>Loading donation requests…</span>
+      </p>
+
+      {/* Desktop / tablet */}
+      <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface md:block">
+        <div className="overflow-x-auto">
+          <div className="min-w-[860px]">
+            <div className={`${SKELETON_GRID} bg-surface-secondary/70 px-4 py-3.5`}>
+              {Array.from({ length: 8 }, (_, i) => (
+                <SkeletonBlock
+                  key={i}
+                  className={`h-3 ${i === 2 ? "w-10" : i === 7 ? "ml-auto w-16" : "w-20"}`}
+                />
+              ))}
+            </div>
+            {Array.from({ length: rows }, (_, row) => (
+              <div key={row} className={`${SKELETON_GRID} border-t border-border px-4 py-4`}>
+                <div className="space-y-2">
+                  <SkeletonBlock className="h-3.5 w-32" />
+                  <SkeletonBlock className="h-3 w-24" />
+                </div>
+                <SkeletonBlock className="h-3.5 w-28" />
+                <SkeletonBlock className="h-6 w-12 rounded-full" />
+                <SkeletonBlock className="h-3.5 w-20" />
+                <SkeletonBlock className="h-3.5 w-14" />
+                <SkeletonBlock className="h-6 w-20 rounded-full" />
+                <div className="space-y-2">
+                  <SkeletonBlock className="h-3.5 w-24" />
+                  <SkeletonBlock className="h-3 w-32" />
+                </div>
+                <div className="flex justify-end gap-1.5">
+                  <SkeletonBlock className="size-8 rounded-lg" />
+                  <SkeletonBlock className="size-8 rounded-lg" />
+                  <SkeletonBlock className="size-8 rounded-lg" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="space-y-3 md:hidden">
+
+      {/* Mobile cards */}
+      <ul className="grid gap-3 md:hidden">
         {Array.from({ length: Math.min(rows, 3) }, (_, i) => (
-          <SkeletonBlock key={i} className="h-36 w-full rounded-2xl" />
+          <li key={i} className="rounded-2xl border border-border bg-surface p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-2">
+                <SkeletonBlock className="h-4 w-32" />
+                <SkeletonBlock className="h-3 w-40" />
+              </div>
+              <SkeletonBlock className="h-6 w-20 rounded-full" />
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <SkeletonBlock className="h-8 w-full rounded-lg" />
+              <SkeletonBlock className="h-8 w-full rounded-lg" />
+            </div>
+            <div className="mt-4 flex gap-1.5 border-t border-border pt-3">
+              <SkeletonBlock className="size-9 rounded-xl" />
+              <SkeletonBlock className="size-9 rounded-xl" />
+              <SkeletonBlock className="size-9 rounded-xl" />
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
